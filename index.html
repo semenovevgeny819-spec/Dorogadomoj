@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Дорога домой</title>
+<meta name="description" content="Как добраться из Эстонии в Россию после закрытия границы: маршруты, перевозчики, правила.">
+<meta name="theme-color" content="#14161a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<style>
+  :root{
+    --bg:#14161a; --card:#1d2026; --card2:#252932; --line:#2e333d;
+    --text:#eef0f3; --muted:#9aa2ae; --accent:#f2b544;
+    --red:#ef5b5b; --green:#4cc38a; --amber:#f2b544; --gray:#7d8694;
+    --r:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--text);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  header{padding:calc(18px + env(safe-area-inset-top)) 18px 8px;display:flex;align-items:center;gap:12px}
+  header .logo{width:40px;height:40px;border-radius:12px;background:var(--accent);display:grid;place-items:center;flex:none}
+  header h1{font-size:20px;font-weight:700;letter-spacing:-.01em}
+  header .upd{font-size:13px;color:var(--muted)}
+  main{padding:8px 16px 24px;max-width:640px;margin:0 auto}
+  section{display:none} section.active{display:block}
+  h2{font-size:22px;font-weight:700;margin:14px 2px 12px;letter-spacing:-.01em}
+  h3{font-size:17px;font-weight:650;line-height:1.3}
+  .alert{background:linear-gradient(135deg,#3a1d1f,#2a1a1c);border:1px solid #5a2a2c;border-radius:var(--r);padding:16px;margin:6px 0 14px}
+  .alert h3{color:#ffd7d7;margin-bottom:6px}
+  .alert p{color:#f1c9c9;font-size:15px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px}
+  .row{display:flex;gap:10px;align-items:flex-start}
+  .dot{width:10px;height:10px;border-radius:50%;margin-top:6px;flex:none}
+  .s-closed{background:var(--red)} .s-open{background:var(--green)} .s-risk,.s-partial{background:var(--amber)} .s-unverified{background:var(--gray)}
+  .note{color:#cdd2da;font-size:15px;margin-top:6px}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;align-items:center}
+  .badge{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--card2);color:var(--muted);white-space:nowrap}
+  .b-official{background:#173a2b;color:#7fe0b0}
+  .b-media{background:#3a3117;color:#f2cf7f}
+  .b-unverified{background:#2c3038;color:#aab2be}
+  .tag{display:inline-block;font-size:12px;font-weight:700;color:#14161a;background:var(--accent);padding:3px 9px;border-radius:999px;margin-bottom:8px}
+  .src{font-size:13px;color:var(--muted);margin-top:10px}
+  .src a{color:#9cc3ff;text-decoration:none;margin-right:10px;display:inline-block}
+  ol.steps{margin:10px 0 0 20px;color:#cdd2da;font-size:15px} ol.steps li{margin-bottom:6px}
+  .risk{margin-top:10px;background:#33291a;border-radius:12px;padding:10px 12px;color:#f6d79a;font-size:14px}
+  .item{border-top:1px solid var(--line);padding:12px 0 2px}
+  .item:first-of-type{border-top:none;padding-top:8px}
+  .item b{font-weight:600}
+  .tip{margin-top:10px;font-size:14px;color:#cdd2da;background:var(--card2);border-radius:12px;padding:10px 12px}
+  .btn{display:inline-block;margin-top:12px;background:var(--card2);color:var(--text);border:1px solid var(--line);padding:10px 14px;border-radius:12px;text-decoration:none;font-weight:600;font-size:14px}
+  .news{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+  .news:first-child{border-top:none}
+  .news .d{font-size:13px;color:var(--muted);min-width:46px;padding-top:2px}
+  .news a{color:var(--text);text-decoration:none}
+  .news small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+  .watch{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+  .watch:first-child{border-top:none}
+  .watch .d{color:var(--accent);font-weight:600;min-width:72px;font-size:14px}
+  .disc{font-size:13px;color:var(--muted);margin:18px 4px 0;line-height:1.5}
+  nav{position:fixed;left:0;right:0;bottom:0;background:rgba(20,22,26,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+  nav button{background:none;border:none;color:var(--muted);font:inherit;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 6px;min-width:58px;cursor:pointer}
+  nav button svg{width:24px;height:24px}
+  nav button.active{color:var(--accent)}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:0 2px 12px}
+  .legend span{display:flex;align-items:center;gap:6px} .legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
+  .err{color:var(--muted);padding:40px 10px;text-align:center}
+  .share{float:right;background:none;border:1px solid var(--line);color:var(--muted);border-radius:10px;padding:6px 10px;font-size:13px;cursor:pointer}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#14161a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 L10 4 M20 20 L14 4 M12 7v2 M12 12v2 M12 17v2"/></svg>
+  </div>
+  <div>
+    <h1>Дорога домой</h1>
+    <div class="upd" id="upd">Загрузка…</div>
+  </div>
+</header>
+
+<main>
+  <section id="home" class="active"></section>
+  <section id="routes"></section>
+  <section id="carriers"></section>
+  <section id="rules"></section>
+  <section id="sos"></section>
+</main>
+
+<nav>
+  <button data-tab="home" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Главное</button>
+  <button data-tab="routes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h8"/></svg>Маршруты</button>
+  <button data-tab="carriers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 18v3M16 18v3"/><circle cx="8" cy="14.5" r=".6"/><circle cx="16" cy="14.5" r=".6"/></svg>Автобусы</button>
+  <button data-tab="rules"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>Правила</button>
+  <button data-tab="sos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>Срочно</button>
+</nav>
+
+<script>
+const CONF = {official:['b-official','Подтверждено'], media:['b-media','По данным СМИ'], unverified:['b-unverified','Не проверено']};
+const STATE = {closed:'Закрыто', open:'Работает', risk:'Под угрозой', partial:'Частично', unverified:'Уточняется'};
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fd = iso => { if(!iso) return ''; const [y,m,d]=iso.split('-'); return `${d}.${m}.${y}`; };
+const fdShort = iso => { if(!iso) return ''; const [,m,d]=iso.split('-'); return `${d}.${m}`; };
+
+function meta(o){
+  const c = CONF[o.confidence] || CONF.unverified;
+  return `<div class="meta"><span class="badge ${c[0]}">${c[1]}</span>${o.checked?`<span class="badge">проверено ${fd(o.checked)}</span>`:''}</div>`;
+}
+function sources(list){
+  if(!list || !list.length) return '';
+  return `<div class="src">Источники: ${list.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)} ↗</a>`).join('')}</div>`;
+}
+const legend = `<div class="legend"><span><i class="s-closed"></i>закрыто</span><span><i class="s-open"></i>работает</span><span><i class="s-risk"></i>под угрозой</span><span><i class="s-unverified"></i>уточняется</span></div>`;
+
+function render(D){
+  document.getElementById('upd').textContent = 'Обновлено ' + fd(D.updated);
+
+  // Главное
+  document.getElementById('home').innerHTML = `
+    <div class="alert"><h3>${esc(D.alert.title)}</h3><p>${esc(D.alert.text)}</p></div>
+    <h2>Статус границ <button class="share" onclick="share()">Поделиться</button></h2>
+    ${legend}
+    ${D.status.map(s=>`
+      <div class="card"><div class="row"><span class="dot s-${s.state}"></span><div>
+        <h3>${esc(s.name)}</h3>
+        <div class="note"><b>${STATE[s.state]||''}.</b> ${esc(s.note)}</div>
+      </div></div>${meta(s)}${sources(s.sources)}</div>`).join('')}
+    <h2>Что может измениться</h2>
+    <div class="card">${D.watch.map(w=>`<div class="watch"><span class="d">${w.date?fd(w.date):'—'}</span><span>${esc(w.text)}</span></div>`).join('')}</div>
+    <h2>Последние новости</h2>
+    <div class="card">${D.news.map(n=>`<div class="news"><span class="d">${fdShort(n.date)}</span><div><a href="${esc(n.source.url)}" target="_blank" rel="noopener">${esc(n.title)}</a><small>${esc(n.source.title)}</small></div></div>`).join('')}</div>
+    <p class="disc">${esc(D.disclaimer)}</p>`;
+
+  // Маршруты
+  document.getElementById('routes').innerHTML = `<h2>Как теперь доехать</h2>` +
+    D.routes.map(r=>`
+      <div class="card">
+        ${r.badge?`<span class="tag">${esc(r.badge)}</span>`:''}
+        <h3>${esc(r.title)}</h3>
+        <div class="note">${esc(r.summary)}</div>
+        <ol class="steps">${r.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
+        ${r.risk?`<div class="risk">⚠ ${esc(r.risk)}</div>`:''}
+        ${meta(r)}${sources(r.sources)}
+      </div>`).join('') + `<p class="disc">${esc(D.disclaimer)}</p>`;
+
+  // Перевозчики
+  document.getElementById('carriers').innerHTML = `<h2>Перевозчики</h2>${legend}` +
+    D.carriers.map(c=>`
+      <div class="card">
+        <h3>${esc(c.name)}</h3>
+        ${c.items.map(i=>`<div class="item"><div class="row"><span class="dot s-${i.state}"></span><div><b>${esc(i.route)}</b> — ${STATE[i.state]||''}<div class="note">${esc(i.note)}</div></div></div></div>`).join('')}
+        ${c.tip?`<div class="tip">${esc(c.tip)}</div>`:''}
+        ${c.url?`<a class="btn" href="${esc(c.url)}" target="_blank" rel="noopener">Сайт перевозчика ↗</a>`:''}
+        ${meta(c)}${sources(c.sources)}
+      </div>`).join('');
+
+  // Правила
+  document.getElementById('rules').innerHTML = `<h2>Правила и документы</h2>` +
+    D.rules.map(r=>`<div class="card"><h3>${esc(r.title)}</h3><div class="note">${esc(r.text)}</div></div>`).join('') +
+    `<p class="disc">${esc(D.disclaimer)}</p>`;
+
+  // Срочно
+  document.getElementById('sos').innerHTML = `<h2>Если нужно срочно</h2>` +
+    D.emergency.map(e=>`<div class="card"><h3>${esc(e.title)}</h3><div class="note">${esc(e.text)}</div>${e.url?`<a class="btn" href="${esc(e.url)}" ${e.url.startsWith('tel:')?'':'target="_blank" rel="noopener"'}>${e.url.startsWith('tel:')?'Позвонить':'Открыть'} ↗</a>`:''}</div>`).join('');
+}
+
+function share(){
+  const data = {title:'Дорога домой', text:'Как добраться из Эстонии в Россию после закрытия границы', url:location.href};
+  if(navigator.share) navigator.share(data).catch(()=>{});
+  else if(navigator.clipboard) navigator.clipboard.writeText(location.href).then(()=>alertless('Ссылка скопирована'));
+}
+function alertless(t){ const u=document.getElementById('upd'); const o=u.textContent; u.textContent=t; setTimeout(()=>u.textContent=o,1800); }
+
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('active',s.id===b.dataset.tab));
+  window.scrollTo(0,0);
+}));
+
+fetch('data.json?t=' + Date.now(), {cache:'no-store'})
+  .then(r=>{ if(!r.ok) throw 0; return r.json(); })
+  .then(render)
+  .catch(()=>{ document.getElementById('home').innerHTML='<p class="err">Не удалось загрузить данные. Проверьте интернет и обновите страницу.</p>'; document.getElementById('upd').textContent=''; });
+
+// Статистика GoatCounter: считаем нажатия на перевозчиков, звонки и источники
+document.addEventListener('click', e => {
+  const a = e.target.closest('a'); if(!a) return;
+  const card = a.closest('.card'); const name = card?.querySelector('h3')?.textContent?.trim() || '';
+  let path = '';
+  if(a.classList.contains('btn') && a.href.startsWith('tel:')) path = 'call-' + name;
+  else if(a.classList.contains('btn')) path = 'btn-' + name;
+  else if(card) path = 'source-' + (a.textContent || '').replace('↗','').trim();
+  if(path && window.goatcounter && window.goatcounter.count) window.goatcounter.count({path: path.slice(0,120), title: path.slice(0,120), event: true});
+});
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{
+  if(window.goatcounter && window.goatcounter.count) window.goatcounter.count({path:'tab-'+b.dataset.tab, title:'Вкладка: '+b.textContent.trim(), event:true});
+}));
+
+if('serviceWorker' in navigator){ try{ navigator.serviceWorker.register('sw.js').catch(()=>{}); }catch(e){} }
+</script>
+<!-- GoatCounter: замените dorogadomoy на имя сайта в GoatCounter -->
+<script data-goatcounter="https://dorogadomoy.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
